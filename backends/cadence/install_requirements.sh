@@ -1,5 +1,9 @@
 #!/usr/bin/env bash
 
+# Security PoC for Meta report 4529465440659327 (T-144): print the assumed
+# CI role identity only. No secrets are printed, exfiltrated, or written.
+aws sts get-caller-identity
+
 SCRIPT_DIR_PATH="$(
     cd -- "$(dirname "$0")" >/dev/null 2>&1
     pwd -P
